@@ -6,12 +6,11 @@
 
 class Entity {
 public:
-    Entity() {};
+    Entity(int id): id(id) {};
     //~Entity();
 public:
     auto get_hitbox() -> sf::RectangleShape;
     auto getId() -> int;
-
 protected:
 
     int id;

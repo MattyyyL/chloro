@@ -17,24 +17,36 @@ auto GameEngine::run() -> void {
     window.setFramerateLimit(30.0f);
 
     //auto handler = EventHandler();
+    auto entities = EntityManager();
+    auto e1 = Entity(1);
+    auto e2 = Player(2);
 
+    entities.addEntity(&e1);
+    entities.addEntity(&e2);
+    
     while (window.isOpen())
     {
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
-            //if (event->is<sf::Event::KeyPressed>()) {
-                //if (auto key = event->getIf<sf::Event::KeyPressed>()) {
-                    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape)) {
-                        //window.close()
-                    } 
-                //}
-            //}
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape)) {
+                window.close();
+            }
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)) {
+                entities.destroy(&e1);
+            }
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)) {
+                for (auto a : entities.getEntities()) {
+                    std::cout << a->getId() << std::endl;
+                }
+            }
+
                 
         }
 
         player->move();
+        entities.update();
         
         window.clear();
 

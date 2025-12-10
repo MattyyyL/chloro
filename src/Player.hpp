@@ -6,7 +6,7 @@
 class Player : public Entity {
 
 public:
-    Player() = default;
+    Player(int id): Entity(id) {};
     //~Player();
 
     auto move() -> void;

@@ -20,6 +20,6 @@ private:
     EntityManager e_entities;
     // scene
 
-    Player * player = new Player();
+    Player * player = new Player(0);
     // 
 };
