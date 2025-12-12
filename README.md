@@ -112,3 +112,14 @@ Here are some useful resources if you want to learn more about CMake:
 ## License
 
 The source code is dual licensed under Public Domain and MIT -- choose whichever you prefer.
+
+NOTE (im not bothered to read all that to see if they included it but )
+
+setting up on mac:
+$ cmake -DCMAKE_BUILD_TYPE=Release -S /path/to/source-dir -B /path/to/build-dir
+$ cmake --build /path/to/build-dir
+
+windows:
+
+$ cmake -S /path/to/source-dir -B /path/to/build-dir
+$ cmake --build /path/to/build-dir --config Release
